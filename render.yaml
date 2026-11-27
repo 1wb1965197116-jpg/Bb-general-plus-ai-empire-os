@@ -1,9 +1,16 @@
 services:
   - type: web
-    name: ai-empire-backend
+    name: ai-empire-os
     runtime: node
     plan: free
     buildCommand: cd backend && npm install
     startCommand: cd backend && npm start
     healthCheckPath: /health
     autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
